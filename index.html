@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>บันทึกสต็อก</title>
+<meta name="claude:search" content="แอปบันทึกสต็อกสินค้าภาษาไทยสำหรับมือถือ แยกยอดคงเหลือตามเจ้าของและตามวัน กดรับเข้า เบิกออก หรือนับยอด แล้วดูประวัติย้อนหลัง หน้าตาเป็นขวดไซรัปสีบ๊วยที่ระดับน้ำขึ้นลงตามยอด Thai stock tracker, inventory log.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="สต็อก"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#8f1d41">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=Mitr:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1e0a13);--ink:light-dark(#3a0f20,#ffe9ee);--soft:light-dark(#7d4a5b,#d3a2b1);--line:light-dark(#f0d5dc,#4a2030);--plum:light-dark(#8f1d41,#5c1029);--act:light-dark(#8f1d41,#ffc45c);--onact:light-dark(#fff,#3a0f20);--field:light-dark(#fdf0f3,#33131f);--gold:#ffc45c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Thai",Thonburi,"Leelawadee UI",sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding-bottom:110px}
+input{-webkit-user-select:text;user-select:text}
+h1,h2,b.n,.go{font-family:Mitr,Thonburi,sans-serif;font-weight:500}
+h1,h2,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.w{max-width:760px;margin:auto;padding-inline:18px}
+header{background:var(--plum);color:#fff;padding:calc(20px + env(safe-area-inset-top,0px)) 0 0}
+.top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+h1{font-size:32px;line-height:1.15}
+.top p{color:#ffd7e0}
+.top button{border:1px solid #ffffff66;border-radius:22px;padding:0 16px;white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+#items{margin-top:16px}
+#items button{border-radius:22px;padding:0 16px;background:#ffffff1f}
+#items button[aria-pressed=true]{background:#fff;color:#8f1d41;font-weight:600}
+#shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:14px}
+#shelf button{display:block;color:#fff;padding:0;text-align:center}
+#shelf svg{display:block;width:100%;height:200px}
+#shelf .nm{display:block;font-size:17px;line-height:1.3;padding-bottom:4px;overflow-wrap:anywhere}
+.plank{height:12px;background:var(--gold)}
+#shelf text{font:600 40px Mitr,Thonburi,sans-serif;text-anchor:middle;fill:#5c1029}
+#shelf .u{font-size:14px;font-weight:500}
+.sum{display:flex;justify-content:space-between;align-items:baseline;padding-block:16px;border-bottom:1px solid var(--line);gap:12px}
+.sum b{font-size:26px}
+.day{margin-top:22px}h2{font-size:18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;width:100%;text-align:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.row b.n{font-size:20px;text-align:end}.row small{font-size:14px;color:var(--soft);overflow-wrap:anywhere}.row small+small,.row small:last-child{text-align:end}
+.empty{padding:36px 0;text-align:center;color:var(--soft)}
+#note{background:var(--gold);color:#3a0f20;padding:10px 0}
+[hidden]{display:none!important}
+.bar{position:fixed;inset:auto 0 0;padding:12px 0 calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.go{width:100%;min-height:54px;border-radius:27px;background:var(--act);color:var(--onact);font-size:18px}
+.go:disabled{opacity:.45}
+dialog{border:0;padding:0;width:100%;max-width:560px;margin:auto auto 0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink);max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#2a0815aa}
+form{padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:14px}
+.hd{display:flex;justify-content:space-between;align-items:center}.hd h2{font-size:22px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--field);border-radius:14px;padding:4px}
+.seg button{border-radius:11px}.seg [aria-pressed=true]{background:var(--act);color:var(--onact);font-weight:600}
+label{display:block;font-size:14px;color:var(--soft)}
+input{display:block;width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:0 12px;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none}
+form .chips{margin-top:8px}form .chips button{background:var(--field);border:1px solid var(--line);border-radius:22px;padding:0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qty{display:grid;grid-template-columns:56px 1fr 56px;gap:8px}.qty button{background:var(--field);border-radius:12px;font-size:26px;min-height:60px}
+#qty{height:60px;text-align:center;font:500 30px Mitr,Thonburi,sans-serif}
+#pv{min-height:24px;text-align:center}.err{color:light-dark(#b3261e,#ffb4a9)}
+#del{color:light-dark(#b3261e,#ffb4a9)}
+#toast{position:fixed;left:18px;right:18px;bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;background:#3a0f20;color:#fff;border-radius:14px;padding:4px 16px;display:flex;justify-content:space-between;align-items:center;min-height:50px;border:1px solid #ffffff33}
+#toast button{color:var(--gold);font-weight:600}
+.data{margin-top:32px;padding:16px 0;color:var(--soft);font-size:14px}.data div{display:flex;gap:8px;flex-wrap:wrap;margin-block:10px}.data button{border:1px solid var(--line);border-radius:22px;padding:0 16px;color:var(--ink);font-size:16px}
+#upd{position:sticky;top:0;z-index:2;background:var(--gold);color:#3a0f20;padding-top:env(safe-area-inset-top,0px)}#upd .w{display:flex;justify-content:space-between;align-items:center}#updB{font-weight:600}
+</style></head><body>
+<div id="upd" role="status" hidden><div class="w"><span>มีเวอร์ชันใหม่</span><button id="updB">อัปเดต</button></div></div>
+<header><div class="w"><div class="top"><div><h1>บันทึกสต็อก</h1><p id="today"></p></div><button id="copy">คัดลอกสรุป</button></div>
+<div id="items" class="chips"></div><div id="shelf"></div></div><div class="plank"></div></header>
+<div id="note" role="status" hidden><div class="w" id="noteT"></div></div>
+<main class="w"><div id="sum" class="sum" hidden></div><div id="log"><p class="empty">กำลังเปิดข้อมูล</p></div>
+<section class="data"><p>ข้อมูลอยู่ในเครื่องนี้เท่านั้น สำรองไว้ก่อนลบแอปหรือเปลี่ยนเครื่อง</p><div><button id="backup">สำรองข้อมูล</button><button id="restore">กู้คืนข้อมูล</button><input id="file" type="file" accept=".json,application/json" hidden></div><p id="ver"></p></section></main>
+<div class="bar"><div class="w"><button class="go" id="add" disabled>บันทึกรายการ</button></div></div>
+<div id="toast" role="status" hidden><span id="tt"></span><button id="undo">เลิกทำ</button></div>
+<dialog id="dlg" aria-labelledby="dt"><form id="fm" novalidate>
+<div class="hd"><h2 id="dt"></h2><button type="button" id="x">ปิด</button></div>
+<div class="seg" id="kind"><button type="button" data-k="in">รับเข้า</button><button type="button" data-k="out">เบิกออก</button><button type="button" data-k="count">นับยอด</button></div>
+<div><label for="owner">ของใคร</label><input id="owner" autocomplete="off" maxlength="60"><div class="chips" id="oc"></div></div>
+<div><label for="item">สินค้า</label><input id="item" autocomplete="off" maxlength="60"><div class="chips" id="ic"></div></div>
+<div><label for="qty" id="ql">จำนวน</label><div class="qty"><button type="button" id="mi" aria-label="ลดหนึ่ง">−</button><input id="qty" inputmode="decimal" autocomplete="off"><button type="button" id="pl" aria-label="เพิ่มหนึ่ง">+</button></div></div>
+<div class="two"><div><label for="date">วันที่</label><input id="date" type="date"></div><div><label for="unit">หน่วย (ไม่ใส่ก็ได้)</label><input id="unit" autocomplete="off" maxlength="20" placeholder="เช่น ขวด"></div></div>
+<div><label for="memo">หมายเหตุ</label><input id="memo" autocomplete="off" maxlength="200"></div>
+<p id="pv" role="status"></p><button class="go" id="save">บันทึก</button><button type="button" id="del">ลบรายการนี้</button>
+</form></dialog>
+<script src="local.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KN={in:'รับเข้า',out:'เบิกออก',count:'นับยอด'},F=['owner','item','qty','date','unit','memo'];
+let db=null,rows=[],ready=false,cur='',ed=null,kind='in',undoFn=null,tm,busy=false;
+try{cur=localStorage.getItem('stock-item')||''}catch{}
+const iso=(d=new Date)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const td=(s,o={weekday:'long',day:'numeric',month:'short',year:'numeric'})=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('th-TH',o)};
+const num=n=>(+n).toLocaleString('th-TH-u-nu-latn',{maximumFractionDigits:2});
+const uniq=a=>[...new Set(a)];
+const order=a=>[...a].sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.at-y.at);
+// ยอดคงเหลือ: "นับยอด" ตั้งยอดใหม่ รับเข้าบวก เบิกออกลบ
+const run=a=>{const m={},after={};for(const r of order(a)){const k=JSON.stringify([r.item,r.owner]);m[k]=r.kind==='count'?r.qty:Math.round(((m[k]||0)+(r.kind==='in'?r.qty:-r.qty))*100)/100;after[r.id]=m[k]}return{m,after,of:(i,o)=>m[JSON.stringify([i,o])]}};
+const unitOf=i=>order(rows).filter(r=>r.item===i&&r.unit).pop()?.unit||'';
+const items=()=>uniq(order(rows).map(r=>r.item)),owners=i=>uniq(order(rows).filter(r=>!i||r.item===i).map(r=>r.owner));
+const bottle=(q,max,u,k)=>{const h=q>0?Math.max(14,q/max*124):0,y=186-h;return`<svg viewBox="0 0 130 200" aria-hidden="true"><defs><clipPath id="c${k}"><path d="M50 34v18c0 10-26 14-26 36v90q0 12 12 12h58q12 0 12-12V88c0-22-26-26-26-36V34z"/></clipPath><linearGradient id="g${k}" x2="0" y2="1"><stop stop-color="#ffb347"/><stop offset="1" stop-color="#ee5a4a"/></linearGradient></defs><g clip-path="url(#c${k})"><path fill="#ffffff30" d="M0 0h130v200H0z"/><path fill="url(#g${k})" d="M0 ${y}q32-8 65 0t65 0V200H0z"/><path fill="#ffffff40" d="M32 84h8v100h-8z"/></g><rect x="45" y="14" width="40" height="22" rx="5" fill="#ffc45c"/><rect x="45" y="29" width="40" height="7" fill="#d9932b"/><rect x="24" y="100" width="82" height="64" fill="#fff7ea"/><text x="65" y="${u?139:147}" ${String(num(q)).length>3?'textLength="70" lengthAdjust="spacingAndGlyphs"':''}>${num(q)}</text>${u?`<text class="u" x="65" y="157">${esc(u)}</text>`:''}</svg>`};
+function draw(){
+ $('today').textContent='วัน'+td(iso()).replace(/^วัน/,'');
+ $('add').disabled=!ready;$('copy').hidden=!rows.length;
+ if(!ready)return;
+ const its=items();if(!its.includes(cur))cur=its[0]||'';
+ $('items').innerHTML=its.map(i=>`<button data-i="${esc(i)}" aria-pressed="${i===cur}">${esc(i)}</button>`).join('');
+ const R=run(rows),os=owners(cur),u=cur?unitOf(cur):'',max=Math.max(1,...os.map(o=>R.of(cur,o)));
+ $('shelf').innerHTML=(cur?os:[]).map((o,k)=>`<button data-o="${esc(o)}" aria-label="${esc(o)} เหลือ ${num(R.of(cur,o))} ${esc(u)} กดเพื่อบันทึก"><span class="nm">${esc(o)}</span>${bottle(R.of(cur,o),max,u,k)}</button>`).join('');
+ $('sum').hidden=!cur;$('sum').innerHTML=`<span>รวม${esc(cur)}ทุกคน</span><b class="n">${num(os.reduce((s,o)=>s+R.of(cur,o),0))} ${esc(u)}</b>`;
+ const L=order(rows).filter(r=>r.item===cur).reverse(),ds=uniq(L.map(r=>r.date));
+ $('log').innerHTML=ds.length?ds.map(d=>`<section class="day"><h2>${d===iso()?'วันนี้':td(d)}</h2>${L.filter(r=>r.date===d).map(r=>`<button class="row" data-id="${esc(r.id)}"><span>${esc(r.owner)}</span><b class="n">${r.kind==='in'?'+':r.kind==='out'?'−':''}${num(r.qty)}</b><small>${KN[r.kind]}${r.memo?' · '+esc(r.memo):''}</small><small>เหลือ ${num(R.after[r.id])} ${esc(u)}</small></button>`).join('')}</section>`).join(''):'<p class="empty">ยังไม่มีรายการ กด "บันทึกรายการ" เพื่อเริ่ม</p>';
+}
+const val=()=>{const s=$('qty').value.replace(/,/g,'').trim();return /^\d+(\.\d+)?$/.test(s)?Math.round(+s*100)/100:NaN};
+const draft=()=>({owner:$('owner').value.trim().replace(/\s+/g,' '),item:$('item').value.trim().replace(/\s+/g,' '),qty:val(),date:$('date').value,unit:$('unit').value.trim(),memo:$('memo').value.trim(),kind,at:ed?.at??Date.now()});
+function pv(msg){
+ document.querySelectorAll('#kind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));
+ $('ql').textContent=kind==='count'?'นับได้ทั้งหมด':'จำนวน';
+ const d=draft(),p=$('pv');p.className=msg?'err':'';p.textContent=msg||'';
+ if(msg||!d.owner||!d.item||!(d.qty>=0)||!d.date)return;
+ const v=run([...rows.filter(r=>r.id!==ed?.id),{...d,id:'~'}]).of(d.item,d.owner);
+ p.textContent=`หลังบันทึก ${d.owner} เหลือ ${num(v)} ${d.unit}`+(v<0?' (ยอดติดลบ)':'');if(v<0)p.className='err';
+}
+const chips=()=>{$('oc').innerHTML=owners().map(o=>`<button type="button" data-v="${esc(o)}">${esc(o)}</button>`).join('');$('ic').innerHTML=items().length>1?items().map(o=>`<button type="button" data-v="${esc(o)}">${esc(o)}</button>`).join(''):''};
+function open(r,owner){
+ ed=r||null;kind=r?.kind||'in';$('dt').textContent=r?'แก้ไขรายการ':'บันทึกรายการ';$('del').hidden=!r;
+ const v=r||{owner:owner||'',item:cur,qty:'',date:iso(),unit:cur?unitOf(cur):'',memo:''};
+ F.forEach(f=>$(f).value=v[f]??'');chips();pv();$('dlg').showModal();if(!r)$(owner?'qty':'owner').focus();
+}
+function toast(t,u){clearTimeout(tm);$('tt').textContent=t;undoFn=u;$('undo').hidden=!u;$('toast').hidden=false;tm=setTimeout(()=>$('toast').hidden=true,6000)}
+const why=e=>e?.code==='quota_exceeded'?'พื้นที่เก็บข้อมูลเต็ม ลบรายการเก่าก่อน':'บันทึกไม่สำเร็จ ลองอีกครั้ง';
+const body=({id,...b})=>b;
+$('fm').onsubmit=async e=>{e.preventDefault();if(busy)return;const d=draft();
+ if(!d.owner)return pv('ใส่ชื่อเจ้าของก่อน');if(!d.item)return pv('ใส่ชื่อสินค้าก่อน');if(!(d.qty>=0)||(!d.qty&&kind!=='count'))return pv('ใส่จำนวนเป็นตัวเลข');if(!d.date)return pv('เลือกวันที่ก่อน');
+ busy=true;$('save').disabled=true;const old=ed;
+ try{const ref=old?db.doc('entries/'+old.id):db.collection('entries').doc();await ref.set(d);cur=d.item;try{localStorage.setItem('stock-item',cur)}catch{}
+  $('dlg').close();draw();toast('บันทึกแล้ว',()=>old?ref.set(body(old)):ref.delete())}catch(x){pv(why(x))}
+ busy=false;$('save').disabled=false};
+$('del').onclick=async()=>{if(busy||!ed)return;busy=true;const o=ed,ref=db.doc('entries/'+o.id);try{await ref.delete();$('dlg').close();toast('ลบแล้ว',()=>ref.set(body(o)))}catch(x){pv(why(x))}busy=false};
+$('undo').onclick=async()=>{const f=undoFn;undoFn=null;$('toast').hidden=true;try{await f?.()}catch(x){toast(why(x))}};
+$('x').onclick=()=>$('dlg').close();
+$('add').onclick=()=>open();
+$('kind').onclick=e=>{const k=e.target.dataset.k;if(k){kind=k;pv()}};
+$('oc').onclick=e=>{if(e.target.dataset.v){$('owner').value=e.target.dataset.v;pv()}};
+$('ic').onclick=e=>{const v=e.target.dataset.v;if(v){$('item').value=v;$('unit').value=unitOf(v);pv()}};
+const step=n=>{$('qty').value=Math.max(0,(val()||0)+n);pv()};$('mi').onclick=()=>step(-1);$('pl').onclick=()=>step(1);
+$('fm').oninput=()=>pv();
+$('items').onclick=e=>{const i=e.target.dataset.i;if(i){cur=i;try{localStorage.setItem('stock-item',i)}catch{}draw()}};
+$('shelf').onclick=e=>{const b=e.target.closest('button');if(b&&ready)open(null,b.dataset.o)};
+$('log').onclick=e=>{const b=e.target.closest('[data-id]');if(b)open(rows.find(r=>r.id===b.dataset.id))};
+$('copy').onclick=async()=>{const R=run(rows),t='สต็อก '+td(iso(),{day:'numeric',month:'short',year:'numeric'})+'\n'+items().map(i=>i+'\n'+owners(i).map(o=>`- ${o} ${num(R.of(i,o))} ${unitOf(i)}`.trim()).join('\n')).join('\n');
+ try{await navigator.clipboard.writeText(t);toast('คัดลอกแล้ว วางใน LINE ได้เลย')}catch{toast('คัดลอกไม่สำเร็จ')}};
+const note=t=>{$('note').hidden=!t;$('noteT').textContent=t||''};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+draw();
+const slow=setTimeout(()=>note('ยังเปิดข้อมูลไม่ได้ กำลังลองต่อ เช็กอินเทอร์เน็ตด้วยนะ'),10000);
+const dead=()=>{clearTimeout(slow);ready=false;$('add').disabled=true;note('เปิดข้อมูลไม่ได้ ลองปิดแล้วเปิดแอปใหม่')};
+const start=()=>{
+ db=localDB;
+ db.collection('entries').onSnapshot(s=>{
+  rows=s.docs.map(d=>({...d.data(),id:d.id})).filter(r=>r.owner&&r.item&&r.date&&KN[r.kind]&&Number.isFinite(r.qty));
+  if(!s.metadata.fromCache){clearTimeout(slow);note('');ready=true}else if(rows.length)ready=true;
+  draw();if($('dlg').open){chips();if(!$('pv').classList.contains('err'))pv()}
+ },dead)};
+start();
+setupLocal(toast,iso);
+}
+</script></body></html>
