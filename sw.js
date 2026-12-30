@@ -1,5 +1,5 @@
 // เพิ่มเลขนี้ทุกครั้งที่ปล่อยเวอร์ชันใหม่ ให้ตรงกับ APP_VERSION ใน local.js
-const V='stock-note-1.0.0',FILES=['./','index.html','local.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const V='stock-note-1.1.0',FILES=['./','index.html','local.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'}))))));
 self.addEventListener('message',e=>{if(e.data==='go')self.skipWaiting()});
 // ลบเฉพาะแคชของแอปนี้ เพราะแอปอื่นบนโดเมนเดียวกันใช้ที่เก็บร่วมกัน

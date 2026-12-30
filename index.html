@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <title>บันทึกสต็อก</title>
-<meta name="claude:search" content="แอปบันทึกสต็อกสินค้าภาษาไทยสำหรับมือถือ แยกยอดคงเหลือตามเจ้าของและตามวัน กดรับเข้า เบิกออก หรือนับยอด แล้วดูประวัติย้อนหลัง หน้าตาเป็นขวดไซรัปสีบ๊วยที่ระดับน้ำขึ้นลงตามยอด Thai stock tracker, inventory log.">
+<meta name="claude:search" content="แอปบันทึกสต็อกสินค้าภาษาไทยสำหรับมือถือ แยกยอดคงเหลือตามเจ้าของ ลงวันเวลาและแนบรูปหลักฐานได้ กดรับเข้า เบิกออก หรือนับยอด แล้วดูประวัติย้อนหลัง หน้าตาเป็นขวดไซรัปสีบ๊วยที่ระดับน้ำขึ้นลงตามยอด Thai stock tracker, inventory log.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="สต็อก"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#8f1d41">
@@ -58,6 +58,12 @@ form .chips{margin-top:8px}form .chips button{background:var(--field);border:1px
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .qty{display:grid;grid-template-columns:56px 1fr 56px;gap:8px}.qty button{background:var(--field);border-radius:12px;font-size:26px;min-height:60px}
 #qty{height:60px;text-align:center;font:500 30px Mitr,Thonburi,sans-serif}
+.ph{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1;margin-top:6px}.ph img{width:52px;height:52px;object-fit:cover;border-radius:8px;background:var(--field);display:block;cursor:zoom-in}
+#ps{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}#ps div{position:relative}#ps img{width:84px;height:84px;object-fit:cover;border-radius:12px;background:var(--field);display:block}#ps div button{position:absolute;top:-8px;right:-8px;width:44px;height:44px;display:grid;place-items:center}#ps div button span{width:26px;height:26px;border-radius:13px;background:#3a0f20;color:#fff;line-height:24px;border:1px solid #ffffff88}
+#pa{width:84px;height:84px;border:1.5px dashed var(--soft);border-radius:12px;font-size:14px;color:var(--ink);line-height:1.3}
+#vw{max-width:none;width:100%;height:100dvh;max-height:none;margin:0;border-radius:0;background:#14060c;color:#fff;overflow:hidden}
+#vs{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior:contain}#vs div{flex:0 0 100%;height:100%;scroll-snap-align:center;overflow:auto;display:grid}#vs img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;margin:auto}#vs .z{width:250%;height:250%;cursor:zoom-out}
+.vb{position:absolute;inset:auto 0 0;display:flex;justify-content:center;gap:10px;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px))}.vb button{background:#3a0f20;border:1px solid #ffffff55;border-radius:22px;padding:0 18px}
 #pv{min-height:24px;text-align:center}.err{color:light-dark(#b3261e,#ffb4a9)}
 #del{color:light-dark(#b3261e,#ffb4a9)}
 #toast{position:fixed;left:18px;right:18px;bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;background:#3a0f20;color:#fff;border-radius:14px;padding:4px 16px;display:flex;justify-content:space-between;align-items:center;min-height:50px;border:1px solid #ffffff33}
@@ -79,22 +85,32 @@ form .chips{margin-top:8px}form .chips button{background:var(--field);border:1px
 <div><label for="owner">ของใคร</label><input id="owner" autocomplete="off" maxlength="60"><div class="chips" id="oc"></div></div>
 <div><label for="item">สินค้า</label><input id="item" autocomplete="off" maxlength="60"><div class="chips" id="ic"></div></div>
 <div><label for="qty" id="ql">จำนวน</label><div class="qty"><button type="button" id="mi" aria-label="ลดหนึ่ง">−</button><input id="qty" inputmode="decimal" autocomplete="off"><button type="button" id="pl" aria-label="เพิ่มหนึ่ง">+</button></div></div>
-<div class="two"><div><label for="date">วันที่</label><input id="date" type="date"></div><div><label for="unit">หน่วย (ไม่ใส่ก็ได้)</label><input id="unit" autocomplete="off" maxlength="20" placeholder="เช่น ขวด"></div></div>
-<div><label for="memo">หมายเหตุ</label><input id="memo" autocomplete="off" maxlength="200"></div>
+<div class="two"><div><label for="date">วันที่</label><input id="date" type="date"></div><div><label for="time">เวลา</label><input id="time" type="time"></div></div>
+<div id="pb"><label for="pf">รูปหลักฐาน (ไม่เกิน 6 รูป)</label><div id="ps"></div><input id="pf" type="file" accept="image/*" multiple hidden></div>
+<div class="two"><div><label for="unit">หน่วย (ไม่ใส่ก็ได้)</label><input id="unit" autocomplete="off" maxlength="20" placeholder="เช่น ขวด"></div>
+<div><label for="memo">หมายเหตุ</label><input id="memo" autocomplete="off" maxlength="200"></div></div>
 <p id="pv" role="status"></p><button class="go" id="save">บันทึก</button><button type="button" id="del">ลบรายการนี้</button>
 </form></dialog>
+<dialog id="vw" aria-label="รูปหลักฐาน"><div id="vs"></div><div class="vb"><button id="vp">ก่อนหน้า</button><button id="vx">ปิดรูป</button><button id="vn">ถัดไป</button></div></dialog>
 <script src="local.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const KN={in:'รับเข้า',out:'เบิกออก',count:'นับยอด'},F=['owner','item','qty','date','unit','memo'];
-let db=null,rows=[],ready=false,cur='',ed=null,kind='in',undoFn=null,tm,busy=false;
+const KN={in:'รับเข้า',out:'เบิกออก',count:'นับยอด'},F=['owner','item','qty','date','time','unit','memo'],MAX=6;
+let db=null,pics=null,P=[],touched=false,purge=[],rows=[],ready=false,cur='',ed=null,kind='in',undoFn=null,tm,busy=false;
 try{cur=localStorage.getItem('stock-item')||''}catch{}
 const iso=(d=new Date)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const td=(s,o={weekday:'long',day:'numeric',month:'short',year:'numeric'})=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('th-TH',o)};
 const num=n=>(+n).toLocaleString('th-TH-u-nu-latn',{maximumFractionDigits:2});
 const uniq=a=>[...new Set(a)];
-const order=a=>[...a].sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.at-y.at);
+const hm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+// รายการเก่าไม่มีเวลา: ใช้เวลาที่กดบันทึก ถ้าเป็นวันเดียวกัน
+const tOf=r=>r.time||(iso(new Date(r.at))===r.date?hm(new Date(r.at)):'');
+const order=a=>a.map(r=>[r.date+' '+tOf(r),r]).sort((x,y)=>x[0]<y[0]?-1:x[0]>y[0]?1:x[1].at-y[1].at).map(x=>x[1]);
+const pid=r=>Array.isArray(r?.photos)?r.photos.filter(x=>/^[\w-]{1,80}$/.test(x)):[];
+// รูปโหลดเมื่อเลื่อนถึง
+const urls=new Map,load=async(im,id)=>{try{if(!urls.has(id))urls.set(id,await pics.url(id));im.src=urls.get(id)}catch{im.alt='เปิดรูปไม่ได้'}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);load(e.target,e.target.dataset.p)}}),{rootMargin:'300px'});
 // ยอดคงเหลือ: "นับยอด" ตั้งยอดใหม่ รับเข้าบวก เบิกออกลบ
 const run=a=>{const m={},after={};for(const r of order(a)){const k=JSON.stringify([r.item,r.owner]);m[k]=r.kind==='count'?r.qty:Math.round(((m[k]||0)+(r.kind==='in'?r.qty:-r.qty))*100)/100;after[r.id]=m[k]}return{m,after,of:(i,o)=>m[JSON.stringify([i,o])]}};
 const unitOf=i=>order(rows).filter(r=>r.item===i&&r.unit).pop()?.unit||'';
@@ -110,10 +126,26 @@ function draw(){
  $('shelf').innerHTML=(cur?os:[]).map((o,k)=>`<button data-o="${esc(o)}" aria-label="${esc(o)} เหลือ ${num(R.of(cur,o))} ${esc(u)} กดเพื่อบันทึก"><span class="nm">${esc(o)}</span>${bottle(R.of(cur,o),max,u,k)}</button>`).join('');
  $('sum').hidden=!cur;$('sum').innerHTML=`<span>รวม${esc(cur)}ทุกคน</span><b class="n">${num(os.reduce((s,o)=>s+R.of(cur,o),0))} ${esc(u)}</b>`;
  const L=order(rows).filter(r=>r.item===cur).reverse(),ds=uniq(L.map(r=>r.date));
- $('log').innerHTML=ds.length?ds.map(d=>`<section class="day"><h2>${d===iso()?'วันนี้':td(d)}</h2>${L.filter(r=>r.date===d).map(r=>`<button class="row" data-id="${esc(r.id)}"><span>${esc(r.owner)}</span><b class="n">${r.kind==='in'?'+':r.kind==='out'?'−':''}${num(r.qty)}</b><small>${KN[r.kind]}${r.memo?' · '+esc(r.memo):''}</small><small>เหลือ ${num(R.after[r.id])} ${esc(u)}</small></button>`).join('')}</section>`).join(''):'<p class="empty">ยังไม่มีรายการ กด "บันทึกรายการ" เพื่อเริ่ม</p>';
+ $('log').innerHTML=ds.length?ds.map(d=>`<section class="day"><h2>${d===iso()?'วันนี้':td(d)}</h2>${L.filter(r=>r.date===d).map(r=>`<button class="row" data-id="${esc(r.id)}"><span>${esc(r.owner)}</span><b class="n">${r.kind==='in'?'+':r.kind==='out'?'−':''}${num(r.qty)}</b><small>${tOf(r)?tOf(r)+' น. · ':''}${KN[r.kind]}${r.memo?' · '+esc(r.memo):''}</small><small>เหลือ ${num(R.after[r.id])} ${esc(u)}</small>${pid(r).length?`<span class="ph">${pid(r).map(p=>`<img data-p="${p}" alt="รูปหลักฐาน">`).join('')}</span>`:''}</button>`).join('')}</section>`).join(''):'<p class="empty">ยังไม่มีรายการ กด "บันทึกรายการ" เพื่อเริ่ม</p>';
+ io.disconnect();document.querySelectorAll('#log img').forEach(m=>urls.has(m.dataset.p)?m.src=urls.get(m.dataset.p):io.observe(m));
 }
+function drawP(){
+ $('ps').replaceChildren(...P.map((p,i)=>{const d=document.createElement('div'),m=new Image,b=document.createElement('button'),x=document.createElement('span');m.alt='รูปที่ '+(i+1);p.src?m.src=p.src:load(m,p.id);b.type='button';b.ariaLabel='เอารูปที่ '+(i+1)+' ออก';x.textContent='×';b.append(x);b.onclick=()=>{P.splice(i,1);drawP()};d.append(m,b);return d}));
+ if(pics&&P.length<MAX){const a=document.createElement('button');a.type='button';a.id='pa';a.textContent='เพิ่มรูป';a.onclick=()=>$('pf').click();$('ps').append(a)}
+ $('pb').hidden=!pics&&!P.length;
+}
+// ย่อรูปก่อนเก็บ ด้านยาวไม่เกิน 1600px
+const shrink=async f=>{const u=URL.createObjectURL(f);try{const m=new Image;m.src=u;await m.decode();const k=Math.min(1,1600/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(m.naturalWidth*k));c.height=Math.max(1,Math.round(m.naturalHeight*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(m,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));if(!b)throw 0;return b}finally{URL.revokeObjectURL(u)}};
+$('pf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let bad=0;const over=fs.length>MAX-P.length;
+ for(const f of fs.slice(0,MAX-P.length)){try{const blob=await shrink(f);P.push({blob,src:URL.createObjectURL(blob)})}catch{bad++}drawP()}
+ pv(bad?'เปิดรูปไม่ได้ '+bad+' รูป ลองรูปอื่น':over?'แนบได้ไม่เกิน '+MAX+' รูป':'')};
+// ลบไฟล์รูปที่ไม่มีรายการไหนใช้แล้ว หลังหมดเวลา "เลิกทำ"
+const clean=ids=>{const used=new Set(rows.flatMap(pid));ids.filter(i=>!used.has(i)).forEach(i=>pics?.del(i).then(()=>urls.delete(i)).catch(()=>{}))};
+function view(ids,at){$('vs').replaceChildren(...ids.map(i=>{const d=document.createElement('div'),m=new Image;m.alt='รูปหลักฐาน';load(m,i);m.onclick=()=>m.classList.toggle('z');d.append(m);return d}));$('vp').hidden=$('vn').hidden=ids.length<2;$('vw').showModal();$('vs').scrollLeft=at*$('vs').clientWidth}
+$('vx').onclick=()=>$('vw').close();const go=n=>$('vs').scrollBy({left:n*$('vs').clientWidth});$('vp').onclick=()=>go(-1);$('vn').onclick=()=>go(1);
+$('vw').onkeydown=e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)};
 const val=()=>{const s=$('qty').value.replace(/,/g,'').trim();return /^\d+(\.\d+)?$/.test(s)?Math.round(+s*100)/100:NaN};
-const draft=()=>({owner:$('owner').value.trim().replace(/\s+/g,' '),item:$('item').value.trim().replace(/\s+/g,' '),qty:val(),date:$('date').value,unit:$('unit').value.trim(),memo:$('memo').value.trim(),kind,at:ed?.at??Date.now()});
+const draft=()=>({owner:$('owner').value.trim().replace(/\s+/g,' '),item:$('item').value.trim().replace(/\s+/g,' '),qty:val(),date:$('date').value,time:$('time').value,unit:$('unit').value.trim(),memo:$('memo').value.trim(),kind,at:ed?.at??Date.now()});
 function pv(msg){
  document.querySelectorAll('#kind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));
  $('ql').textContent=kind==='count'?'นับได้ทั้งหมด':'จำนวน';
@@ -125,20 +157,23 @@ function pv(msg){
 const chips=()=>{$('oc').innerHTML=owners().map(o=>`<button type="button" data-v="${esc(o)}">${esc(o)}</button>`).join('');$('ic').innerHTML=items().length>1?items().map(o=>`<button type="button" data-v="${esc(o)}">${esc(o)}</button>`).join(''):''};
 function open(r,owner){
  ed=r||null;kind=r?.kind||'in';$('dt').textContent=r?'แก้ไขรายการ':'บันทึกรายการ';$('del').hidden=!r;
- const v=r||{owner:owner||'',item:cur,qty:'',date:iso(),unit:cur?unitOf(cur):'',memo:''};
- F.forEach(f=>$(f).value=v[f]??'');chips();pv();$('dlg').showModal();if(!r)$(owner?'qty':'owner').focus();
+ const v=r?{...r,time:tOf(r)}:{owner:owner||'',item:cur,qty:'',date:iso(),time:hm(new Date),unit:cur?unitOf(cur):'',memo:''};
+ F.forEach(f=>$(f).value=v[f]??'');P=pid(r).map(id=>({id}));touched=false;drawP();chips();pv();$('dlg').showModal();if(!r)$(owner?'qty':'owner').focus();
 }
-function toast(t,u){clearTimeout(tm);$('tt').textContent=t;undoFn=u;$('undo').hidden=!u;$('toast').hidden=false;tm=setTimeout(()=>$('toast').hidden=true,6000)}
+function toast(t,u,after=[]){clearTimeout(tm);clean(purge);purge=after;$('tt').textContent=t;undoFn=u;$('undo').hidden=!u;$('toast').hidden=false;tm=setTimeout(()=>{$('toast').hidden=true;undoFn=null;clean(purge);purge=[]},6000)}
 const why=e=>e?.code==='quota_exceeded'?'พื้นที่เก็บข้อมูลเต็ม ลบรายการเก่าก่อน':'บันทึกไม่สำเร็จ ลองอีกครั้ง';
 const body=({id,...b})=>b;
-$('fm').onsubmit=async e=>{e.preventDefault();if(busy)return;const d=draft();
- if(!d.owner)return pv('ใส่ชื่อเจ้าของก่อน');if(!d.item)return pv('ใส่ชื่อสินค้าก่อน');if(!(d.qty>=0)||(!d.qty&&kind!=='count'))return pv('ใส่จำนวนเป็นตัวเลข');if(!d.date)return pv('เลือกวันที่ก่อน');
- busy=true;$('save').disabled=true;const old=ed;
+$('fm').onsubmit=async e=>{e.preventDefault();if(busy)return;const d=draft();if(!ed&&!touched){const n=new Date;d.date=iso(n);d.time=hm(n)}
+ if(!d.owner)return pv('ใส่ชื่อเจ้าของก่อน');if(!d.item)return pv('ใส่ชื่อสินค้าก่อน');if(!(d.qty>=0)||(!d.qty&&kind!=='count'))return pv('ใส่จำนวนเป็นตัวเลข');if(!d.date)return pv('เลือกวันที่ก่อน');if(!d.time)return pv('เลือกเวลาก่อน');
+ busy=true;$('save').disabled=true;$('save').textContent='กำลังบันทึก';const old=ed,had=pid(old);
+ try{for(const p of P)if(!p.id)p.id=await pics.put(p.blob)}catch{busy=false;$('save').disabled=false;$('save').textContent='บันทึก';return pv('เก็บรูปไม่สำเร็จ ลองอีกครั้ง หรือเอารูปออกก่อนบันทึก')}
+ d.photos=P.map(p=>p.id);const fresh=d.photos.filter(i=>!had.includes(i));
  try{const ref=old?db.doc('entries/'+old.id):db.collection('entries').doc();await ref.set(d);cur=d.item;try{localStorage.setItem('stock-item',cur)}catch{}
-  $('dlg').close();draw();toast('บันทึกแล้ว',()=>old?ref.set(body(old)):ref.delete())}catch(x){pv(why(x))}
- busy=false;$('save').disabled=false};
-$('del').onclick=async()=>{if(busy||!ed)return;busy=true;const o=ed,ref=db.doc('entries/'+o.id);try{await ref.delete();$('dlg').close();toast('ลบแล้ว',()=>ref.set(body(o)))}catch(x){pv(why(x))}busy=false};
-$('undo').onclick=async()=>{const f=undoFn;undoFn=null;$('toast').hidden=true;try{await f?.()}catch(x){toast(why(x))}};
+  $('dlg').close();draw();toast('บันทึกแล้ว',async()=>{await(old?ref.set(body(old)):ref.delete());purge=fresh},had.filter(i=>!d.photos.includes(i)))}catch(x){pv(why(x))}
+ busy=false;$('save').disabled=false;$('save').textContent='บันทึก'};
+$('del').onclick=async()=>{if(busy||!ed)return;busy=true;const o=ed,ref=db.doc('entries/'+o.id);try{await ref.delete();$('dlg').close();toast('ลบแล้ว',()=>ref.set(body(o)),pid(o))}catch(x){pv(why(x))}busy=false};
+$('undo').onclick=async()=>{const f=undoFn;undoFn=null;$('toast').hidden=true;clearTimeout(tm);purge=[];try{await f?.();clean(purge);purge=[]}catch(x){toast(why(x))}};
+$('date').addEventListener('input',()=>touched=true);$('time').addEventListener('input',()=>touched=true);
 $('x').onclick=()=>$('dlg').close();
 $('add').onclick=()=>open();
 $('kind').onclick=e=>{const k=e.target.dataset.k;if(k){kind=k;pv()}};
@@ -148,8 +183,8 @@ const step=n=>{$('qty').value=Math.max(0,(val()||0)+n);pv()};$('mi').onclick=()=
 $('fm').oninput=()=>pv();
 $('items').onclick=e=>{const i=e.target.dataset.i;if(i){cur=i;try{localStorage.setItem('stock-item',i)}catch{}draw()}};
 $('shelf').onclick=e=>{const b=e.target.closest('button');if(b&&ready)open(null,b.dataset.o)};
-$('log').onclick=e=>{const b=e.target.closest('[data-id]');if(b)open(rows.find(r=>r.id===b.dataset.id))};
-$('copy').onclick=async()=>{const R=run(rows),t='สต็อก '+td(iso(),{day:'numeric',month:'short',year:'numeric'})+'\n'+items().map(i=>i+'\n'+owners(i).map(o=>`- ${o} ${num(R.of(i,o))} ${unitOf(i)}`.trim()).join('\n')).join('\n');
+$('log').onclick=e=>{if(e.target.dataset.p){const r=rows.find(r=>r.id===e.target.closest('[data-id]').dataset.id);return view(pid(r),pid(r).indexOf(e.target.dataset.p))}const b=e.target.closest('[data-id]');if(b)open(rows.find(r=>r.id===b.dataset.id))};
+$('copy').onclick=async()=>{const R=run(rows),t='สต็อก '+td(iso(),{day:'numeric',month:'short',year:'numeric'})+' เวลา '+hm(new Date)+' น.\n'+items().map(i=>i+'\n'+owners(i).map(o=>`- ${o} ${num(R.of(i,o))} ${unitOf(i)}`.trim()).join('\n')).join('\n');
  try{await navigator.clipboard.writeText(t);toast('คัดลอกแล้ว วางใน LINE ได้เลย')}catch{toast('คัดลอกไม่สำเร็จ')}};
 const note=t=>{$('note').hidden=!t;$('noteT').textContent=t||''};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
@@ -157,13 +192,13 @@ draw();
 const slow=setTimeout(()=>note('ยังเปิดข้อมูลไม่ได้ กำลังลองต่อ เช็กอินเทอร์เน็ตด้วยนะ'),10000);
 const dead=()=>{clearTimeout(slow);ready=false;$('add').disabled=true;note('เปิดข้อมูลไม่ได้ ลองปิดแล้วเปิดแอปใหม่')};
 const start=()=>{
- db=localDB;
+ db=localDB;pics=localPics;
  db.collection('entries').onSnapshot(s=>{
   rows=s.docs.map(d=>({...d.data(),id:d.id})).filter(r=>r.owner&&r.item&&r.date&&KN[r.kind]&&Number.isFinite(r.qty));
   if(!s.metadata.fromCache){clearTimeout(slow);note('');ready=true}else if(rows.length)ready=true;
   draw();if($('dlg').open){chips();if(!$('pv').classList.contains('err'))pv()}
  },dead)};
 start();
-setupLocal(toast,iso);
+setupLocal(toast,iso,clean);
 }
 </script></body></html>
